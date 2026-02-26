@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emberfall Gate - CRPG Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="game-shell">
+      <canvas id="game-canvas" aria-label="Game world"></canvas>
+
+      <aside id="hud" class="panel">
+        <h1>Emberfall Gate</h1>
+        <p id="subtitle">D20 tactics tutorial zone</p>
+
+        <section>
+          <h2>Objectives</h2>
+          <ul id="objectives"></ul>
+        </section>
+
+        <section>
+          <h2>Party</h2>
+          <div id="stats"></div>
+        </section>
+
+        <section id="combat-controls" class="hidden">
+          <h2>Combat</h2>
+          <p id="turn-banner"></p>
+          <div class="controls-row">
+            <button id="attack-btn" type="button">Attack</button>
+            <button id="potion-btn" type="button">Drink Potion</button>
+            <button id="end-turn-btn" type="button">End Turn</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>How To Play</h2>
+          <ul class="help-list">
+            <li>Click ground to move.</li>
+            <li>Click an NPC to approach and speak.</li>
+            <li>Dialogue options can trigger D20 skill checks.</li>
+            <li>Choices change the world and final encounter.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Log</h2>
+          <div id="log" class="log"></div>
+        </section>
+      </aside>
+
+      <div id="dialogue-panel" class="panel hidden" role="dialog" aria-live="polite">
+        <h2 id="dialogue-speaker"></h2>
+        <p id="dialogue-text"></p>
+        <p id="dialogue-roll" class="roll-text"></p>
+        <div id="dialogue-options" class="dialogue-options"></div>
+      </div>
+
+      <div id="tooltip" class="hidden"></div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

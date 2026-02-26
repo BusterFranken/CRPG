@@ -1,0 +1,254 @@
+:root {
+  --ink: #1f1a16;
+  --ink-soft: #5f4d3a;
+  --hud-bg: #f3e8c5;
+  --hud-border: #7d6038;
+  --hud-shadow: #3d2d1d;
+  --accent: #d0923f;
+  --accent-deep: #a4601f;
+  --ok: #2f7b3f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: "Courier New", Monaco, monospace;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #20322e 0,
+      #20322e 2px,
+      #1c2a27 2px,
+      #1c2a27 4px
+    );
+}
+
+#game-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+  background: #7bc4dc;
+}
+
+.panel {
+  background: var(--hud-bg);
+  border: 4px solid var(--hud-border);
+  box-shadow:
+    0 0 0 2px #f9f2df,
+    6px 6px 0 var(--hud-shadow);
+}
+
+#hud {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: min(365px, 43vw);
+  max-height: calc(100% - 28px);
+  padding: 12px;
+  overflow-y: auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #472a14;
+}
+
+#subtitle {
+  margin: 3px 0 10px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+h2 {
+  margin: 10px 0 6px;
+  font-size: 1.05rem;
+  color: #5a3414;
+  border-bottom: 1px solid #c3ad86;
+  padding-bottom: 2px;
+}
+
+#objectives {
+  margin: 0;
+  padding-left: 16px;
+}
+
+#objectives li {
+  margin-bottom: 4px;
+}
+
+#objectives li.complete {
+  color: var(--ok);
+  text-decoration: line-through;
+}
+
+#stats {
+  display: grid;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted #a58b63;
+  padding-bottom: 2px;
+}
+
+.help-list {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.help-list li {
+  margin-bottom: 4px;
+}
+
+.controls-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 2px solid #6d431b;
+  background: var(--accent);
+  color: #1f130a;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--accent-deep);
+}
+
+button:hover {
+  background: #e2a654;
+}
+
+button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--accent-deep);
+}
+
+button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.log {
+  min-height: 94px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #f8f2de;
+  border: 2px solid #c3ad86;
+  font-size: 0.92rem;
+}
+
+.log-entry {
+  margin-bottom: 4px;
+  border-bottom: 1px dashed #c7b18b;
+  padding-bottom: 4px;
+}
+
+#dialogue-panel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14px;
+  width: min(780px, calc(100% - 420px));
+  min-height: 195px;
+  padding: 12px;
+}
+
+#dialogue-speaker {
+  margin-top: 0;
+}
+
+#dialogue-text {
+  min-height: 70px;
+  white-space: pre-line;
+}
+
+.roll-text {
+  min-height: 20px;
+  color: var(--ink-soft);
+  margin: 4px 0;
+}
+
+.dialogue-options {
+  display: grid;
+  gap: 7px;
+}
+
+.dialogue-option {
+  text-align: left;
+  border: 2px solid #5c3e20;
+  background: #e6c38d;
+  color: #26180d;
+  padding: 7px 9px;
+}
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #2f2518;
+  color: #fbf2df;
+  border: 2px solid #b58a49;
+  padding: 3px 6px;
+  font-size: 0.8rem;
+  transform: translate(-50%, -100%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 980px) {
+  #hud {
+    position: static;
+    width: 100%;
+    max-height: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: none;
+  }
+
+  #game-shell {
+    display: grid;
+    grid-template-rows: 60vh auto;
+  }
+
+  #game-canvas {
+    height: 60vh;
+  }
+
+  #dialogue-panel {
+    width: calc(100% - 20px);
+    left: 10px;
+    transform: none;
+    bottom: 8px;
+  }
+}
